@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local config
+.env
+.env.*
+configs/config.yaml
+
+# Runtime logs
+logs/
+*.log
+*.jsonl
+port-forward-*.log
+
+# Generated reports
+reports/*.csv
+reports/*.json
+reports/*.xlsx
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backups and temp
+backups/
+*.tmp
+*.bak
+
+# Large / external / archived folders
+Archive09-05-2023/
+Project's Archive/
+istio-*/
+microservices-demo/
+YAML_FIles*/
+venv
+venv/
+
+# Vim swap files
+*.swp
+.*.swp
+
+# Runtime/generated folders
+logs/
+reports/
+backups/
