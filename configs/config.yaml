@@ -1,0 +1,42 @@
+project:
+  name: "KubeHeal"
+  description: "LLM-assisted self-healing Kubernetes tool"
+
+kubernetes:
+  expected_context: "kind-project2026"
+  namespace: "microservices"
+
+prometheus:
+  url: "http://localhost:9090"
+
+ollama:
+  url: "http://localhost:11434/api/generate"
+  model: "deepseek-r1:7b"
+  timeout_seconds: 120
+
+thresholds:
+  cpu: 0.40
+  memory: 0.70
+  error_rate: 10.0
+  restart_delta: 2
+
+engine:
+  scan_interval: 15
+  cooldown_seconds: 180
+  llm_debounce_seconds: 30
+  max_replicas: 5
+  high_rps_threshold: 20.0
+
+policy:
+  enable_rollback: false
+  min_llm_confidence: 0.70
+  allowed_actions:
+    - RESTART
+    - SCALE_UP
+    - IGNORE
+
+paths:
+  healing_log: "logs/healing_log.jsonl"
+  chaos_log: "logs/chaos_events.jsonl"
+  locust_file: "locustfile.py"
+  reports_dir: "reports"
